@@ -124,10 +124,6 @@
       ],
       "highlights": [
         {
-          "title": "Furry friends welcome",
-          "subtitle": "Bring your pets along for the stay."
-        },
-        {
           "title": "Self check-in",
           "subtitle": "Check yourself in with the lockbox."
         },
@@ -141,7 +137,6 @@
         "Checkout before 10:00 AM",
         "Self check-in with lockbox",
         "2 guests maximum",
-        "Pets allowed",
         "No parties or events",
         "Smoking is allowed"
       ],
@@ -164,11 +159,13 @@
       "cancellationPolicy": "Moderate",
       "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 58,
+      "twinBeds": null,
       "warnings": [
         "No parking listed",
         "Smoking is allowed in the unit",
         "No smoke alarm listed",
-        "No carbon monoxide alarm listed"
+        "No carbon monoxide alarm listed",
+        "Bed layout not listed — confirm twin beds with the host"
       ],
       "id": 1
     },
@@ -264,7 +261,6 @@
         "Checkout before 10:00 AM",
         "Self check-in with lockbox",
         "2 guests maximum",
-        "No pets",
         "No parties or events",
         "No smoking",
         "Return keys"
@@ -288,11 +284,11 @@
       "cancellationPolicy": "Moderate",
       "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 70,
+      "twinBeds": true,
       "warnings": [
         "No parking listed",
         "No smoke alarm listed",
-        "No carbon monoxide alarm listed",
-        "Twin/single beds only — no double bed"
+        "No carbon monoxide alarm listed"
       ],
       "id": 2
     },
@@ -402,12 +398,14 @@
       "cancellationPolicy": "Flexible",
       "cancellationText": "Free cancellation before September 16. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 76,
+      "twinBeds": null,
       "warnings": [
         "No parking listed",
         "No washing machine",
         "No kitchen — only a mini fridge and kettle",
         "No smoke alarm listed",
-        "No carbon monoxide alarm listed"
+        "No carbon monoxide alarm listed",
+        "Bed layout not listed — confirm twin beds with the host"
       ],
       "id": 3
     },
@@ -506,7 +504,6 @@
         "Checkout before 10:00 AM",
         "Self check-in with lockbox",
         "3 guests maximum",
-        "No pets",
         "No parties or events",
         "Smoking is allowed"
       ],
@@ -529,12 +526,14 @@
       "cancellationPolicy": "Moderate",
       "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 79,
+      "twinBeds": false,
       "warnings": [
         "Paid parking off premises",
         "No washing machine",
         "Smoking is allowed in the unit",
         "No smoke alarm listed",
-        "No carbon monoxide alarm listed"
+        "No carbon monoxide alarm listed",
+        "No twin beds — bedroom: 1 single bed, living room: 1 queen bed"
       ],
       "id": 4
     },
@@ -605,10 +604,6 @@
       ],
       "highlights": [
         {
-          "title": "Furry friends welcome",
-          "subtitle": "Bring your pets along for the stay."
-        },
-        {
           "title": "Vibrant neighborhood",
           "subtitle": "This area is walkable with lots to explore, especially for dining out."
         },
@@ -621,7 +616,6 @@
         "Check-in after 4:00 PM",
         "Checkout before 10:00 AM",
         "2 guests maximum",
-        "Pets allowed",
         "Quiet hours",
         "No parties or events",
         "No commercial photography",
@@ -649,11 +643,11 @@
       "cancellationPolicy": "Flexible",
       "cancellationText": "Free cancellation before September 16. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 81,
+      "twinBeds": true,
       "warnings": [
         "No parking listed",
         "No smoke alarm listed",
         "No carbon monoxide alarm listed",
-        "Twin/single beds only — no double bed",
         "Only 1 review"
       ],
       "id": 5
@@ -755,7 +749,6 @@
         "Checkout before 10:00 AM",
         "Self check-in with lockbox",
         "4 guests maximum",
-        "No pets",
         "No parties or events",
         "No smoking",
         "Return keys"
@@ -779,9 +772,11 @@
       "cancellationPolicy": "Moderate",
       "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 85,
+      "twinBeds": false,
       "warnings": [
         "No smoke alarm listed",
-        "No carbon monoxide alarm listed"
+        "No carbon monoxide alarm listed",
+        "No twin beds — bedroom: 1 king bed, 1 sofa bed, living room: 1 sofa bed"
       ],
       "id": 6
     }
@@ -828,8 +823,8 @@
       "text": "#1 Dora: cooking facilities, #2 Apollo I: full kitchen, #3 Double room (I): no kitchen, #4 Aura: full kitchen, #5 Roman Ascent 2: kitchenette, #6 Heart of Pula: full kitchen — matters over 7 nights if you plan to cook"
     },
     {
-      "label": "Bed layout",
-      "text": "#2 Apollo I, #5 Roman Ascent 2 sleep on twin/single beds only — fine for friends, awkward for a couple"
+      "label": "Twin beds",
+      "text": "#2 Apollo I, #5 Roman Ascent 2 list two single beds; #4 Aura, #6 Heart of Pula do not — the layout is a double or king; #1 Dora, #3 Double room (I) publish no sleeping arrangement, so ask the host"
     }
   ],
   "scrapedAt": "2026-08-09"

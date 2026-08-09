@@ -186,7 +186,10 @@
 <div class="cancel-banner" id="cancel-banner" style="display:none">
   <div class="cancel-inner">
     <h2>&#128197; Free cancellation — book now, decide later</h2>
+    <!-- Explanatory line, parked for now — uncomment this and its counterpart in
+         renderCancellation() to bring it back.
     <p id="cancel-intro"></p>
+    -->
     <div class="cancel-grid" id="cancel-grid"></div>
   </div>
 </div>
@@ -444,9 +447,11 @@ function renderCancellation() {
   var latest = withDate.reduce(function (a, b) { return a.freeCancellationUntil >= b.freeCancellationUntil ? a : b; });
   var allFree = withDate.length === DATA.properties.length;
 
+  /* Parked alongside the #cancel-intro paragraph in the markup — uncomment both together.
   document.getElementById('cancel-intro').textContent =
     (allFree ? 'All ' + DATA.properties.length + ' apartments' : withDate.length + ' of ' + DATA.properties.length + ' apartments') +
     ' can be cancelled free of charge — but the deadlines differ. Book the one you want now and you keep the option to change your mind until the date below.';
+  */
 
   var grid = document.getElementById('cancel-grid');
   grid.innerHTML = '';

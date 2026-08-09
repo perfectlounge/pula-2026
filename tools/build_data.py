@@ -161,6 +161,28 @@ def kitchen_tier(groups):
     return 'No kitchen'
 
 
+PET_WORDS = re.compile(r'\bpets?\b|\bdogs?\b|\bcats?\b|furry friends|service animal', re.I)
+
+
+def is_pet_line(*parts):
+    """Pets are irrelevant to this trip — keep them out of the rules and highlights."""
+    return any(PET_WORDS.search(p) for p in parts if p)
+
+
+def has_twin_beds(sleeping):
+    """True when at least two single beds are listed, False when the layout rules them out,
+    None when Airbnb gave no sleeping arrangement at all. We want separate beds, so a lone
+    single alongside a queen does not count."""
+    if not sleeping:
+        return None
+    singles = 0
+    for entry in sleeping:
+        for count, kind in re.findall(r'(\d+)\s+(single|twin|double|queen|king|sofa|bunk)\s+bed', entry.lower()):
+            if kind in ('single', 'twin'):
+                singles += int(count)
+    return singles >= 2
+
+
 def warnings_for(p, flags, unavailable):
     w = []
     unav = [u.lower() for u in unavailable]
@@ -178,9 +200,10 @@ def warnings_for(p, flags, unavailable):
         w.append('No smoke alarm listed')
     if 'carbon monoxide alarm' in unav:
         w.append('No carbon monoxide alarm listed')
-    beds = ' '.join(p['sleeping']).lower()
-    if p['sleeping'] and not any(k in beds for k in ('double', 'queen', 'king')):
-        w.append('Twin/single beds only — no double bed')
+    if p['twinBeds'] is False:
+        w.append('No twin beds — ' + (', '.join(p['sleeping']).lower() or 'a shared double instead'))
+    elif p['twinBeds'] is None:
+        w.append('Bed layout not listed — confirm twin beds with the host')
     if p['reviewCount'] is not None and p['reviewCount'] < 10:
         w.append(f"Only {p['reviewCount']} review" + ('s' if p['reviewCount'] != 1 else ''))
     if 'room in' in (p['propertyType'] or '').lower() or 'Shared' in (p['propertyType'] or ''):
@@ -256,9 +279,12 @@ def build(room_id):
                      for r in (by.get('SLEEPING_ARRANGEMENT_WITH_IMAGES') or {}).get('arrangementDetails') or []],
         'amenities': amenities[:12],
         'highlights': [{'title': h.get('title'), 'subtitle': h.get('subtitle')}
-                       for h in (by.get('HIGHLIGHTS_DEFAULT') or {}).get('highlights') or []],
+                       for h in (by.get('HIGHLIGHTS_DEFAULT') or {}).get('highlights') or []
+                       if not is_pet_line(h.get('title'), h.get('subtitle'))],
         'houseRules': [i.get('title') for s in policies.get('houseRulesSections') or []
-                       for i in s.get('items') or [] if i.get('title') and i.get('title') != 'Additional rules'],
+                       for i in s.get('items') or []
+                       if i.get('title') and i.get('title') != 'Additional rules'
+                       and not is_pet_line(i.get('title'))],
         'host': {
             'name': host.get('name'),
             'isSuperhost': bool(host.get('isSuperhost')),
@@ -273,6 +299,7 @@ def build(room_id):
     p.update(cancellation(room_id, metadata))
     if p.get('priceTotal'):
         p['perNight'] = round(p['priceTotal'] / NIGHTS)
+    p['twinBeds'] = has_twin_beds(p['sleeping'])
     p['warnings'] = warnings_for(p, flags, unavailable)
     return p
 
@@ -297,7 +324,9 @@ def takeaways_for(props):
     paid_park = [p for p in props if p['parking'] == 'Paid (off-site)']
     favourites = [p for p in props if p['isGuestFavorite']]
     discounted = [p for p in props if p.get('priceOriginal')]
-    twin_only = [p for p in props if any('Twin/single' in w for w in p['warnings'])]
+    twin = [p for p in props if p['twinBeds'] is True]
+    no_twin = [p for p in props if p['twinBeds'] is False]
+    unknown_beds = [p for p in props if p['twinBeds'] is None]
     priced = [p for p in props if p['priceTotal']]
     spread = max(p['priceTotal'] for p in priced) - min(p['priceTotal'] for p in priced) if priced else 0
 
@@ -360,10 +389,15 @@ def takeaways_for(props):
     out.append({'label': 'Kitchen', 'text':
         ', '.join(f"{ref(p)}: {p['kitchen'].lower()}" for p in props)
         + f' — matters over {NIGHTS} nights if you plan to cook'})
-    if twin_only:
-        out.append({'label': 'Bed layout', 'text':
-            ', '.join(ref(p) for p in twin_only) + ' sleep on twin/single beds only'
-            + ' — fine for friends, awkward for a couple'})
+    if twin or no_twin or unknown_beds:
+        bits = []
+        if twin:
+            bits.append(', '.join(ref(p) for p in twin) + ' list two single beds')
+        if no_twin:
+            bits.append(', '.join(ref(p) for p in no_twin) + ' do not — the layout is a double or king')
+        if unknown_beds:
+            bits.append(', '.join(ref(p) for p in unknown_beds) + ' publish no sleeping arrangement, so ask the host')
+        out.append({'label': 'Twin beds', 'text': '; '.join(bits)})
     return out
 
 
