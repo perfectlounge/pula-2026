@@ -87,10 +87,13 @@
   .comparison-table td { padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--border); vertical-align: top; white-space: nowrap; }
   .comparison-table .sticky-name { position: sticky; left: 0; z-index: 2; box-shadow: 2px 0 4px rgba(0,0,0,0.06); }
   .comparison-table thead .sticky-name { z-index: 3; background: var(--accent); }
+  .comparison-table thead .sticky-name:hover { background: #0c4a62; }
   .comparison-table tbody .sticky-name { background: var(--card); }
-  .comparison-table tr:hover .sticky-name { background: #f9fafb; }
+  /* Scoped to tbody: an unscoped tr:hover outranks the thead rule above and washes out
+     the sticky header cell, leaving white text on a near-white background. */
+  .comparison-table tbody tr:hover .sticky-name { background: #f9fafb; }
   .comparison-table tr:last-child td { border-bottom: none; }
-  .comparison-table tr:hover { background: #f9fafb; }
+  .comparison-table tbody tr:hover { background: #f9fafb; }
   .comparison-table .prop-name { font-weight: 600; color: var(--accent); }
   .comparison-table .prop-name a { color: inherit; text-decoration: none; }
   .comparison-table .prop-name a:hover { text-decoration: underline; }
