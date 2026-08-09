@@ -8,13 +8,38 @@
     "lng": 13.8496,
     "searchFilters": ["Wifi", "Air conditioning", "Free parking"]
   },
+  "_bedNote": "twinBeds/bedNote are read off the listing photos by eye, because Airbnb's sleeping arrangement is absent on some listings and misleading on others. They override whatever the payload implies.",
   "rooms": [
-    { "roomId": "13746138", "shortName": "Dora" },
-    { "roomId": "38320279", "shortName": "Apollo I" },
-    { "roomId": "1166391694139482703", "shortName": "Double room (I)" },
-    { "roomId": "21783211", "shortName": "Aura" },
-    { "roomId": "1727058109239317084", "shortName": "Roman Ascent 2" },
-    { "roomId": "646747185824667499", "shortName": "Heart of Pula" }
+    {
+      "roomId": "13746138", "shortName": "Dora",
+      "twinBeds": true,
+      "bedNote": "Two separate single beds with a nightstand between them (from the listing photos)"
+    },
+    {
+      "roomId": "38320279", "shortName": "Apollo I",
+      "twinBeds": true,
+      "bedNote": "Two singles pushed together into one double, separate mattresses and bedding — should split on request (from the listing photos)"
+    },
+    {
+      "roomId": "1166391694139482703", "shortName": "Double room (I)",
+      "twinBeds": true,
+      "bedNote": "Two separate single beds set at right angles, each with its own nightstand (from the listing photos)"
+    },
+    {
+      "roomId": "21783211", "shortName": "Aura",
+      "twinBeds": false,
+      "bedNote": "A queen in bedroom 1 and a narrow single in a small second room — separate beds, but not a twin pair (from the listing photos)"
+    },
+    {
+      "roomId": "1727058109239317084", "shortName": "Roman Ascent 2",
+      "twinBeds": true,
+      "bedNote": "Two separate single beds in wooden frames (from the listing photos)"
+    },
+    {
+      "roomId": "646747185824667499", "shortName": "Heart of Pula",
+      "twinBeds": false,
+      "bedNote": "One 180×200 cm king plus sofa beds — the host's own caption calls it a large bed (from the listing photos)"
+    }
   ],
   "landmarks": [
     { "name": "Pula Arena", "lat": 44.87326, "lng": 13.85024, "icon": "🏛️" },

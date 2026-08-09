@@ -15,6 +15,7 @@ NIGHTS = (datetime.date.fromisoformat(CHECK_OUT) - datetime.date.fromisoformat(C
 ADULTS = TRIP['adults']
 YEAR = int(CHECK_IN[:4])
 SHORT = {r['roomId']: r['shortName'] for r in CFG['rooms']}
+ROOMS = {r['roomId']: r for r in CFG['rooms']}
 
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -201,7 +202,7 @@ def warnings_for(p, flags, unavailable):
     if 'carbon monoxide alarm' in unav:
         w.append('No carbon monoxide alarm listed')
     if p['twinBeds'] is False:
-        w.append('No twin beds — ' + (', '.join(p['sleeping']).lower() or 'a shared double instead'))
+        w.append('No twin beds — ' + (p['bedNote'] or ', '.join(p['sleeping']).lower() or 'a shared double instead'))
     elif p['twinBeds'] is None:
         w.append('Bed layout not listed — confirm twin beds with the host')
     if p['reviewCount'] is not None and p['reviewCount'] < 10:
@@ -299,7 +300,11 @@ def build(room_id):
     p.update(cancellation(room_id, metadata))
     if p.get('priceTotal'):
         p['perNight'] = round(p['priceTotal'] / NIGHTS)
-    p['twinBeds'] = has_twin_beds(p['sleeping'])
+    # A hand-checked verdict from the listing photos beats the payload, which omits the
+    # sleeping arrangement entirely on some listings.
+    room = ROOMS[room_id]
+    p['bedNote'] = room.get('bedNote')
+    p['twinBeds'] = room.get('twinBeds', has_twin_beds(p['sleeping']))
     p['warnings'] = warnings_for(p, flags, unavailable)
     return p
 

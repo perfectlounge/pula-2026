@@ -264,6 +264,7 @@ var columns = [
   { key: 'propertyType', label: 'Type',     sort: 'str' },
   { key: 'guests',     label: 'Pax',        sort: 'num' },
   { key: 'beds',       label: 'Beds',       sort: 'num' },
+  { key: 'twinBeds',   label: 'Twin',       sort: 'num' },
   { key: 'bathrooms',  label: 'Bath',       sort: 'num' },
   { key: 'kitchen',    label: 'Kitchen',    sort: 'str' },
   { key: 'ac',         label: 'A/C',        sort: 'num' },
@@ -335,6 +336,10 @@ function renderTable() {
       '<td>' + esc((p.propertyType || '').replace('Entire ', '')) + '</td>' +
       '<td>' + (p.guests == null ? '—' : p.guests) + '</td>' +
       '<td>' + (p.beds == null ? '—' : p.beds) + '</td>' +
+      '<td' + (p.bedNote ? ' title="' + esc(p.bedNote) + '"' : '') + '>' +
+        (p.twinBeds === true ? '<span class="badge badge-green">Yes</span>'
+         : p.twinBeds === false ? '<span class="badge badge-amber">No</span>'
+         : '<span class="badge badge-grey">?</span>') + '</td>' +
       '<td>' + (p.bathrooms == null ? '—' : p.bathrooms) + '</td>' +
       '<td>' + kitchenBadge + '</td>' +
       '<td>' + (p.ac ? '<span class="badge badge-green">Yes</span>' : '<span class="badge badge-amber">No</span>') + '</td>' +
@@ -383,6 +388,7 @@ function renderCards() {
     basics.push(p.kitchen);
     if (p.parking) basics.push(p.parking + ' parking');
     (p.sleeping || []).forEach(function (s) { basics.push(s); });
+    if (p.bedNote) basics.push((p.twinBeds ? '✓ Twin beds: ' : 'Bed layout: ') + p.bedNote);
 
     var sections = '';
     sections += makeSection('The place', basics);

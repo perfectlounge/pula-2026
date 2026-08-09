@@ -159,13 +159,13 @@
       "cancellationPolicy": "Moderate",
       "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 58,
-      "twinBeds": null,
+      "bedNote": "Two separate single beds with a nightstand between them (from the listing photos)",
+      "twinBeds": true,
       "warnings": [
         "No parking listed",
         "Smoking is allowed in the unit",
         "No smoke alarm listed",
-        "No carbon monoxide alarm listed",
-        "Bed layout not listed — confirm twin beds with the host"
+        "No carbon monoxide alarm listed"
       ],
       "id": 1
     },
@@ -284,6 +284,7 @@
       "cancellationPolicy": "Moderate",
       "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 70,
+      "bedNote": "Two singles pushed together into one double, separate mattresses and bedding — should split on request (from the listing photos)",
       "twinBeds": true,
       "warnings": [
         "No parking listed",
@@ -398,14 +399,14 @@
       "cancellationPolicy": "Flexible",
       "cancellationText": "Free cancellation before September 16. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 76,
-      "twinBeds": null,
+      "bedNote": "Two separate single beds set at right angles, each with its own nightstand (from the listing photos)",
+      "twinBeds": true,
       "warnings": [
         "No parking listed",
         "No washing machine",
         "No kitchen — only a mini fridge and kettle",
         "No smoke alarm listed",
-        "No carbon monoxide alarm listed",
-        "Bed layout not listed — confirm twin beds with the host"
+        "No carbon monoxide alarm listed"
       ],
       "id": 3
     },
@@ -526,6 +527,7 @@
       "cancellationPolicy": "Moderate",
       "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 79,
+      "bedNote": "A queen in bedroom 1 and a narrow single in a small second room — separate beds, but not a twin pair (from the listing photos)",
       "twinBeds": false,
       "warnings": [
         "Paid parking off premises",
@@ -533,7 +535,7 @@
         "Smoking is allowed in the unit",
         "No smoke alarm listed",
         "No carbon monoxide alarm listed",
-        "No twin beds — bedroom: 1 single bed, living room: 1 queen bed"
+        "No twin beds — A queen in bedroom 1 and a narrow single in a small second room — separate beds, but not a twin pair (from the listing photos)"
       ],
       "id": 4
     },
@@ -643,6 +645,7 @@
       "cancellationPolicy": "Flexible",
       "cancellationText": "Free cancellation before September 16. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 81,
+      "bedNote": "Two separate single beds in wooden frames (from the listing photos)",
       "twinBeds": true,
       "warnings": [
         "No parking listed",
@@ -772,11 +775,12 @@
       "cancellationPolicy": "Moderate",
       "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
       "perNight": 85,
+      "bedNote": "One 180×200 cm king plus sofa beds — the host's own caption calls it a large bed (from the listing photos)",
       "twinBeds": false,
       "warnings": [
         "No smoke alarm listed",
         "No carbon monoxide alarm listed",
-        "No twin beds — bedroom: 1 king bed, 1 sofa bed, living room: 1 sofa bed"
+        "No twin beds — One 180×200 cm king plus sofa beds — the host's own caption calls it a large bed (from the listing photos)"
       ],
       "id": 6
     }
@@ -824,7 +828,7 @@
     },
     {
       "label": "Twin beds",
-      "text": "#2 Apollo I, #5 Roman Ascent 2 list two single beds; #4 Aura, #6 Heart of Pula do not — the layout is a double or king; #1 Dora, #3 Double room (I) publish no sleeping arrangement, so ask the host"
+      "text": "#1 Dora, #2 Apollo I, #3 Double room (I), #5 Roman Ascent 2 list two single beds; #4 Aura, #6 Heart of Pula do not — the layout is a double or king"
     }
   ],
   "scrapedAt": "2026-08-09"
