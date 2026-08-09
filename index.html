@@ -265,9 +265,9 @@ var columns = [
   { key: 'guests',     label: 'Guests',     sort: 'num' },
   { key: 'beds',       label: 'Beds',       sort: 'num' },
   { key: 'twinBeds',   label: 'Twin',       sort: 'num' },
-  { key: 'bathrooms',  label: 'Bath',       sort: 'num' },
+  // Bath and A/C were dropped: the search filtered on air conditioning and every listing
+  // has one bathroom, so both columns read the same down every row. Still on the cards.
   { key: 'kitchen',    label: 'Kitchen',    sort: 'str' },
-  { key: 'ac',         label: 'A/C',        sort: 'num' },
   { key: 'parking',    label: 'Parking',    sort: 'str' },
   { key: 'kmToArena',  label: 'km to Arena',sort: 'num' },
   { key: 'rating',     label: 'Rating',     sort: 'num' },
@@ -340,9 +340,7 @@ function renderTable() {
         (p.twinBeds === true ? '<span class="badge badge-green">Yes</span>'
          : p.twinBeds === false ? '<span class="badge badge-amber">No</span>'
          : '<span class="badge badge-grey">?</span>') + '</td>' +
-      '<td>' + (p.bathrooms == null ? '—' : p.bathrooms) + '</td>' +
       '<td>' + kitchenBadge + '</td>' +
-      '<td>' + (p.ac ? '<span class="badge badge-green">Yes</span>' : '<span class="badge badge-amber">No</span>') + '</td>' +
       '<td>' + parkBadge + '</td>' +
       '<td>' + (p.kmToArena == null ? '—' : p.kmToArena) + '</td>' +
       '<td>' + (p.rating ? '<span class="stars">★</span> ' + p.rating : '—') + '</td>' +
