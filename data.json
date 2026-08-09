@@ -1,0 +1,836 @@
+{
+  "trip": {
+    "title": "Pula 2026",
+    "checkIn": "2026-09-17",
+    "checkOut": "2026-09-24",
+    "adults": 2,
+    "lat": 44.8666,
+    "lng": 13.8496,
+    "searchFilters": [
+      "Wifi",
+      "Air conditioning",
+      "Free parking"
+    ],
+    "nights": 7
+  },
+  "landmarks": [
+    {
+      "name": "Pula Arena",
+      "lat": 44.87326,
+      "lng": 13.85024,
+      "icon": "🏛️"
+    },
+    {
+      "name": "Old Town / Forum",
+      "lat": 44.86861,
+      "lng": 13.84306,
+      "icon": "⛲"
+    },
+    {
+      "name": "Valkane beach",
+      "lat": 44.8563,
+      "lng": 13.8226,
+      "icon": "🏖️"
+    },
+    {
+      "name": "Verudela / Ambrela beach",
+      "lat": 44.8352,
+      "lng": 13.8267,
+      "icon": "🏖️"
+    },
+    {
+      "name": "Pula Airport",
+      "lat": 44.8935,
+      "lng": 13.9222,
+      "icon": "✈️"
+    },
+    {
+      "name": "Fažana (Brijuni ferry)",
+      "lat": 44.9276,
+      "lng": 13.8064,
+      "icon": "⛴️"
+    }
+  ],
+  "properties": [
+    {
+      "roomId": "13746138",
+      "name": "City center apartment DORA",
+      "shortName": "Dora",
+      "propertyType": "Entire rental unit",
+      "location": "Pula",
+      "region": "Pula, Istarska županija, Croatia",
+      "lat": 44.86917,
+      "lng": 13.85243,
+      "url": "https://www.airbnb.com/rooms/13746138?adults=2&check_in=2026-09-17&check_out=2026-09-24",
+      "image": "https://a0.muscache.com/im/pictures/hosting/Hosting-13746138/original/c3732b34-ca46-4dd2-a553-07c04ebc5a17.jpeg",
+      "images": [
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-13746138/original/c3732b34-ca46-4dd2-a553-07c04ebc5a17.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-13746138/original/eb9cd388-2fa9-44a2-800d-f260f72edd80.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-13746138/original/751ee327-88e1-4a45-9b40-2494db664a2f.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-13746138/original/b5212760-c123-4321-879e-79a6c79a90fe.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-13746138/original/c13f374d-fdcd-4996-b195-ecdff0e62102.jpeg"
+      ],
+      "guests": 2,
+      "rating": 4.88,
+      "reviewCount": 101,
+      "isGuestFavorite": true,
+      "categoryRatings": {
+        "cleanliness": 4.9,
+        "accuracy": 5.0,
+        "checkin": 4.9,
+        "communication": 4.9,
+        "location": 4.9,
+        "value": 4.9
+      },
+      "ac": true,
+      "wifi": true,
+      "kitchen": "Cooking facilities",
+      "parking": null,
+      "kmToArena": 0.5,
+      "kmToBeach": 2.8,
+      "distances": [
+        {
+          "name": "Pula Arena",
+          "km": 0.5
+        },
+        {
+          "name": "Old Town / Forum",
+          "km": 0.7
+        },
+        {
+          "name": "Valkane beach",
+          "km": 2.8
+        },
+        {
+          "name": "Verudela / Ambrela beach",
+          "km": 4.3
+        },
+        {
+          "name": "Pula Airport",
+          "km": 6.1
+        },
+        {
+          "name": "Fažana (Brijuni ferry)",
+          "km": 7.4
+        }
+      ],
+      "sleeping": [],
+      "amenities": [
+        "Air conditioning",
+        "Wifi",
+        "Washer",
+        "TV",
+        "Self check-in"
+      ],
+      "highlights": [
+        {
+          "title": "Furry friends welcome",
+          "subtitle": "Bring your pets along for the stay."
+        },
+        {
+          "title": "Self check-in",
+          "subtitle": "Check yourself in with the lockbox."
+        },
+        {
+          "title": "Walkable area",
+          "subtitle": "Guests say this area is easy to get around."
+        }
+      ],
+      "houseRules": [
+        "Check-in: 3:00 PM - 11:00 PM",
+        "Checkout before 10:00 AM",
+        "Self check-in with lockbox",
+        "2 guests maximum",
+        "Pets allowed",
+        "No parties or events",
+        "Smoking is allowed"
+      ],
+      "host": {
+        "name": "Jelena",
+        "isSuperhost": true,
+        "reviews": "101",
+        "rating": "4.88",
+        "yearsHosting": "10"
+      },
+      "description": "My apartment is small but very pleasant and sweet, suitable for travelers with a car because it has parking almost time, and for those who explore Pula on foot as it is located in the city center. Everything is close to restaurants and dining,pizzerias, art and culture,parks, amphitheater, shops, bus station. My place is good for couples, solo adventurers, and business travelers. Apartment has air conditioning, Wi-Fi, oven, washing machine, hair dryer, TV...",
+      "bedrooms": 1,
+      "beds": 2,
+      "bathrooms": 1,
+      "priceTotal": 406.0,
+      "priceOriginal": 479.0,
+      "priceNote": "7 nights x €58.00",
+      "freeCancellationUntil": "2026-09-12",
+      "freeCancellationDaysBeforeCheckIn": 5,
+      "cancellationPolicy": "Moderate",
+      "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
+      "perNight": 58,
+      "warnings": [
+        "No parking listed",
+        "Smoking is allowed in the unit",
+        "No smoke alarm listed",
+        "No carbon monoxide alarm listed"
+      ],
+      "id": 1
+    },
+    {
+      "roomId": "38320279",
+      "name": "Apollo I",
+      "shortName": "Apollo I",
+      "propertyType": "Entire rental unit",
+      "location": "Pula",
+      "region": "Pula, Istarska županija, Croatia",
+      "lat": 44.86716,
+      "lng": 13.84964,
+      "url": "https://www.airbnb.com/rooms/38320279?adults=2&check_in=2026-09-17&check_out=2026-09-24",
+      "image": "https://a0.muscache.com/im/pictures/4dae6af9-9365-4562-b62a-65374a0bc097.jpg",
+      "images": [
+        "https://a0.muscache.com/im/pictures/4dae6af9-9365-4562-b62a-65374a0bc097.jpg",
+        "https://a0.muscache.com/im/pictures/06b10218-eb81-47db-8441-6889d7ba7407.jpg",
+        "https://a0.muscache.com/im/pictures/cc0fe642-328b-46dd-b55a-dde90ee30cad.jpg",
+        "https://a0.muscache.com/im/pictures/f709277f-4e0b-4c0e-9809-b01a9d47524e.jpg",
+        "https://a0.muscache.com/im/pictures/4cb9eaea-9a54-44b2-b7d0-0b09e046eef2.jpg"
+      ],
+      "guests": 2,
+      "rating": 4.92,
+      "reviewCount": 213,
+      "isGuestFavorite": true,
+      "categoryRatings": {
+        "cleanliness": 4.9,
+        "accuracy": 4.9,
+        "checkin": 5.0,
+        "communication": 4.9,
+        "location": 4.9,
+        "value": 4.9
+      },
+      "ac": true,
+      "wifi": true,
+      "kitchen": "Full kitchen",
+      "parking": null,
+      "kmToArena": 0.7,
+      "kmToBeach": 2.4,
+      "distances": [
+        {
+          "name": "Pula Arena",
+          "km": 0.7
+        },
+        {
+          "name": "Old Town / Forum",
+          "km": 0.5
+        },
+        {
+          "name": "Valkane beach",
+          "km": 2.4
+        },
+        {
+          "name": "Verudela / Ambrela beach",
+          "km": 4.0
+        },
+        {
+          "name": "Pula Airport",
+          "km": 6.4
+        },
+        {
+          "name": "Fažana (Brijuni ferry)",
+          "km": 7.5
+        }
+      ],
+      "sleeping": [
+        "Bedroom: 2 single beds"
+      ],
+      "amenities": [
+        "Air conditioning",
+        "Wifi",
+        "Washer",
+        "TV",
+        "Self check-in",
+        "Private entrance"
+      ],
+      "highlights": [
+        {
+          "title": "Self check-in",
+          "subtitle": "Check yourself in with the lockbox."
+        },
+        {
+          "title": "Walkable area",
+          "subtitle": "Guests say this area is easy to get around."
+        },
+        {
+          "title": "Mišel is a Superhost",
+          "subtitle": "Superhosts are experienced, highly rated Hosts."
+        }
+      ],
+      "houseRules": [
+        "Check-in: 2:00 PM - 10:00 PM",
+        "Checkout before 10:00 AM",
+        "Self check-in with lockbox",
+        "2 guests maximum",
+        "No pets",
+        "No parties or events",
+        "No smoking",
+        "Return keys"
+      ],
+      "host": {
+        "name": "Mišel",
+        "isSuperhost": true,
+        "reviews": "466",
+        "rating": "4.91",
+        "yearsHosting": "7"
+      },
+      "description": "Perfect location in the city center with everything you need in walking distance of 150m. There is public parking in front of the building, bus stations, plenty of bars and restaurants, banks and ATM machines, open city market with fresh fruits, fresh fish, supermarkets and mini stores. Historical monuments are in walking distance. The space The apartment is located on 3rd floor, renovated 2019, modern design for 2 + 2 , consists of 1 bedroom, bathroom, living room and kitchen. The bedroom has double bed for two persons. In the neighborhood you will find: - Hypermarket - Bars and restaurants -",
+      "bedrooms": 1,
+      "beds": 2,
+      "bathrooms": 1,
+      "priceTotal": 492.0,
+      "priceOriginal": null,
+      "priceNote": "7 nights x €70.16",
+      "freeCancellationUntil": "2026-09-12",
+      "freeCancellationDaysBeforeCheckIn": 5,
+      "cancellationPolicy": "Moderate",
+      "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
+      "perNight": 70,
+      "warnings": [
+        "No parking listed",
+        "No smoke alarm listed",
+        "No carbon monoxide alarm listed",
+        "Twin/single beds only — no double bed"
+      ],
+      "id": 2
+    },
+    {
+      "roomId": "1166391694139482703",
+      "name": "Double room with bathroom (I)",
+      "shortName": "Double room (I)",
+      "propertyType": "Entire rental unit",
+      "location": "Pula",
+      "region": "Pula, Istarska županija, Croatia",
+      "lat": 44.87184,
+      "lng": 13.8481,
+      "url": "https://www.airbnb.com/rooms/1166391694139482703?adults=2&check_in=2026-09-17&check_out=2026-09-24",
+      "image": "https://a0.muscache.com/im/pictures/hosting/Hosting-1166391694139482703/original/118fa298-4d7a-4f20-88b2-07c00b4c7008.jpeg",
+      "images": [
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1166391694139482703/original/118fa298-4d7a-4f20-88b2-07c00b4c7008.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1166391694139482703/original/af0dc232-dc2d-4638-ad38-ef558da70d9d.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1166391694139482703/original/7d59e976-1448-4ffa-a26d-acbde12522eb.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1166391694139482703/original/5bf0eead-9e74-40ac-aa1a-8e0c820a8a60.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1166391694139482703/original/c5e2ba0f-2bf5-443b-9bc3-3e609cd20b14.jpeg"
+      ],
+      "guests": 2,
+      "rating": 4.8,
+      "reviewCount": 15,
+      "isGuestFavorite": true,
+      "categoryRatings": {
+        "cleanliness": 5.0,
+        "accuracy": 4.9,
+        "checkin": 5.0,
+        "communication": 5.0,
+        "location": 4.9,
+        "value": 4.7
+      },
+      "ac": true,
+      "wifi": true,
+      "kitchen": "No kitchen",
+      "parking": null,
+      "kmToArena": 0.2,
+      "kmToBeach": 2.7,
+      "distances": [
+        {
+          "name": "Pula Arena",
+          "km": 0.2
+        },
+        {
+          "name": "Old Town / Forum",
+          "km": 0.5
+        },
+        {
+          "name": "Valkane beach",
+          "km": 2.7
+        },
+        {
+          "name": "Verudela / Ambrela beach",
+          "km": 4.4
+        },
+        {
+          "name": "Pula Airport",
+          "km": 6.3
+        },
+        {
+          "name": "Fažana (Brijuni ferry)",
+          "km": 7.0
+        }
+      ],
+      "sleeping": [],
+      "amenities": [
+        "Air conditioning",
+        "Wifi",
+        "TV"
+      ],
+      "highlights": [
+        {
+          "title": "Exceptional check-in experience",
+          "subtitle": "Recent guests gave the check-in process a 5-star rating."
+        },
+        {
+          "title": "Beautiful and walkable",
+          "subtitle": "This area is scenic and easy to get around."
+        },
+        {
+          "title": "Ivana is a Superhost",
+          "subtitle": "Superhosts are experienced, highly rated Hosts."
+        }
+      ],
+      "houseRules": [
+        "Check-in after 3:00 PM",
+        "Checkout before 10:00 AM",
+        "2 guests maximum"
+      ],
+      "host": {
+        "name": "Ivana",
+        "isSuperhost": true,
+        "reviews": "63",
+        "rating": "4.84",
+        "yearsHosting": "2"
+      },
+      "description": "You will enjoy easy access to everything from this centrally located place. This room is located in the centre of Pula,just 200m away from Arena and the old city centre.",
+      "bedrooms": 1,
+      "beds": 2,
+      "bathrooms": 1,
+      "priceTotal": 532.0,
+      "priceOriginal": null,
+      "priceNote": "7 nights x €76.00",
+      "freeCancellationUntil": "2026-09-16",
+      "freeCancellationDaysBeforeCheckIn": 1,
+      "cancellationPolicy": "Flexible",
+      "cancellationText": "Free cancellation before September 16. Cancel before check-in on September 17 for a partial refund.",
+      "perNight": 76,
+      "warnings": [
+        "No parking listed",
+        "No washing machine",
+        "No kitchen — only a mini fridge and kettle",
+        "No smoke alarm listed",
+        "No carbon monoxide alarm listed"
+      ],
+      "id": 3
+    },
+    {
+      "roomId": "21783211",
+      "name": "Aura\" Apartment with Charming Old Town Views",
+      "shortName": "Aura",
+      "propertyType": "Entire condo",
+      "location": "Pula",
+      "region": "Pula, Istarska županija, Croatia",
+      "lat": 44.86952,
+      "lng": 13.84873,
+      "url": "https://www.airbnb.com/rooms/21783211?adults=2&check_in=2026-09-17&check_out=2026-09-24",
+      "image": "https://a0.muscache.com/im/pictures/hosting/Hosting-21783211/original/b873f30a-0fa4-493f-bc75-aa99b5cb3a2a.png",
+      "images": [
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-21783211/original/b873f30a-0fa4-493f-bc75-aa99b5cb3a2a.png",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-21783211/original/c355a064-c698-402b-b77d-d7789c8b0fc2.png",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-21783211/original/979ab4f7-894f-4d3b-8143-d47f97a01d4f.png",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-21783211/original/e787fc19-6a6f-49a4-b104-b3b2f8bc6f70.png",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-21783211/original/a97f753d-38d4-4214-8057-5dcc246691e8.png"
+      ],
+      "guests": 3,
+      "rating": 4.87,
+      "reviewCount": 76,
+      "isGuestFavorite": false,
+      "categoryRatings": {
+        "cleanliness": 4.8,
+        "accuracy": 4.9,
+        "checkin": 4.9,
+        "communication": 5.0,
+        "location": 4.9,
+        "value": 4.8
+      },
+      "ac": true,
+      "wifi": true,
+      "kitchen": "Full kitchen",
+      "parking": "Paid (off-site)",
+      "kmToArena": 0.4,
+      "kmToBeach": 2.5,
+      "distances": [
+        {
+          "name": "Pula Arena",
+          "km": 0.4
+        },
+        {
+          "name": "Old Town / Forum",
+          "km": 0.5
+        },
+        {
+          "name": "Valkane beach",
+          "km": 2.5
+        },
+        {
+          "name": "Verudela / Ambrela beach",
+          "km": 4.2
+        },
+        {
+          "name": "Pula Airport",
+          "km": 6.4
+        },
+        {
+          "name": "Fažana (Brijuni ferry)",
+          "km": 7.3
+        }
+      ],
+      "sleeping": [
+        "Bedroom: 1 single bed",
+        "Living room: 1 queen bed"
+      ],
+      "amenities": [
+        "Air conditioning",
+        "Wifi",
+        "TV",
+        "Self check-in",
+        "Crib",
+        "Pack ’n play/Travel crib",
+        "Laundromat nearby",
+        "Paid parking off premises"
+      ],
+      "highlights": [
+        {
+          "title": "Self check-in",
+          "subtitle": "Check yourself in with the lockbox."
+        },
+        {
+          "title": "Lots to do nearby",
+          "subtitle": "This area has plenty to explore."
+        },
+        {
+          "title": "Exceptional host communication",
+          "subtitle": "Recent guests gave Antonio a 5-star rating for communication."
+        }
+      ],
+      "houseRules": [
+        "Check-in after 3:00 PM",
+        "Checkout before 10:00 AM",
+        "Self check-in with lockbox",
+        "3 guests maximum",
+        "No pets",
+        "No parties or events",
+        "Smoking is allowed"
+      ],
+      "host": {
+        "name": "Antonio",
+        "isSuperhost": false,
+        "reviews": "889",
+        "rating": "4.68",
+        "yearsHosting": "13"
+      },
+      "description": "Our new studio's are located in charming old part of Pula. Studio's apartmant is brend New. We have his own kitchen & toalet and exstra room . They have all windows&lots of light.All amenities are close, buses lines to all parts of Pula are few steps from us. We are on the best location you can get.We are just few steps from market place where you can buy,meat,fish,fresh fruits and veggies,also banks,post office,bakery..",
+      "bedrooms": 2,
+      "beds": 2,
+      "bathrooms": 1,
+      "priceTotal": 552.0,
+      "priceOriginal": 624.0,
+      "priceNote": "7 nights x €78.86",
+      "freeCancellationUntil": "2026-09-12",
+      "freeCancellationDaysBeforeCheckIn": 5,
+      "cancellationPolicy": "Moderate",
+      "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
+      "perNight": 79,
+      "warnings": [
+        "Paid parking off premises",
+        "No washing machine",
+        "Smoking is allowed in the unit",
+        "No smoke alarm listed",
+        "No carbon monoxide alarm listed"
+      ],
+      "id": 4
+    },
+    {
+      "roomId": "1727058109239317084",
+      "name": "Roman Ascent Studio 2, Pula Center",
+      "shortName": "Roman Ascent 2",
+      "propertyType": "Entire rental unit",
+      "location": "Pula",
+      "region": "Pula, Istarska županija, Croatia",
+      "lat": 44.8711,
+      "lng": 13.8445,
+      "url": "https://www.airbnb.com/rooms/1727058109239317084?adults=2&check_in=2026-09-17&check_out=2026-09-24",
+      "image": "https://a0.muscache.com/im/pictures/hosting/Hosting-1727058109239317084/original/5457e155-c4d2-4f99-bd87-eb916f8ea355.jpeg",
+      "images": [
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1727058109239317084/original/5457e155-c4d2-4f99-bd87-eb916f8ea355.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1727058109239317084/original/831e49ce-4400-48db-aaae-c84e4a025f96.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1727058109239317084/original/0e9aed48-9fdf-4f18-94cf-04d53f8d1b0e.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1727058109239317084/original/2524b761-4e3c-4f00-b7da-e38a1a6b6acb.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1727058109239317084/original/1b5877f2-a069-418d-8028-af84d1cb62e3.jpeg"
+      ],
+      "guests": 2,
+      "rating": 5.0,
+      "reviewCount": 1,
+      "isGuestFavorite": false,
+      "categoryRatings": {},
+      "ac": true,
+      "wifi": true,
+      "kitchen": "Kitchenette",
+      "parking": null,
+      "kmToArena": 0.5,
+      "kmToBeach": 2.4,
+      "distances": [
+        {
+          "name": "Pula Arena",
+          "km": 0.5
+        },
+        {
+          "name": "Old Town / Forum",
+          "km": 0.3
+        },
+        {
+          "name": "Valkane beach",
+          "km": 2.4
+        },
+        {
+          "name": "Verudela / Ambrela beach",
+          "km": 4.2
+        },
+        {
+          "name": "Pula Airport",
+          "km": 6.6
+        },
+        {
+          "name": "Fažana (Brijuni ferry)",
+          "km": 7.0
+        }
+      ],
+      "sleeping": [
+        "Bedroom: 2 single beds"
+      ],
+      "amenities": [
+        "Air conditioning",
+        "Wifi",
+        "Washer",
+        "TV",
+        "City skyline view"
+      ],
+      "highlights": [
+        {
+          "title": "Furry friends welcome",
+          "subtitle": "Bring your pets along for the stay."
+        },
+        {
+          "title": "Vibrant neighborhood",
+          "subtitle": "This area is walkable with lots to explore, especially for dining out."
+        },
+        {
+          "title": "City view",
+          "subtitle": "Soak up the view during your stay."
+        }
+      ],
+      "houseRules": [
+        "Check-in after 4:00 PM",
+        "Checkout before 10:00 AM",
+        "2 guests maximum",
+        "Pets allowed",
+        "Quiet hours",
+        "No parties or events",
+        "No commercial photography",
+        "No smoking",
+        "Turn things off",
+        "Return keys",
+        "Lock up"
+      ],
+      "host": {
+        "name": "Milena",
+        "isSuperhost": false,
+        "reviews": "5",
+        "rating": "4.8",
+        "yearsHosting": "1"
+      },
+      "description": "Welcome to your perfect base in the vibrant heart of Pula! Located just steps away from the city's historic landmarks, this modern and smartly designed studio room is tailored for couples, solo travelers, and city explorers who value premium comfort and an unbeatable location. Step outside and you are immediately surrounded by Pula's best restaurants, cafes, and ancient Roman history. Book your stay today and expirience Pula Like local. The space U ovom ugodnom smještaju u centru grada sve vam je nadohvat ruke. Relax on two single bed (90x200 cm) after a long day of sightseeing. Enjoy your fav",
+      "bedrooms": 1,
+      "beds": 2,
+      "bathrooms": 1,
+      "priceTotal": 566.0,
+      "priceOriginal": 665.0,
+      "priceNote": "7 nights x €95.00",
+      "freeCancellationUntil": "2026-09-16",
+      "freeCancellationDaysBeforeCheckIn": 1,
+      "cancellationPolicy": "Flexible",
+      "cancellationText": "Free cancellation before September 16. Cancel before check-in on September 17 for a partial refund.",
+      "perNight": 81,
+      "warnings": [
+        "No parking listed",
+        "No smoke alarm listed",
+        "No carbon monoxide alarm listed",
+        "Twin/single beds only — no double bed",
+        "Only 1 review"
+      ],
+      "id": 5
+    },
+    {
+      "roomId": "646747185824667499",
+      "name": "Heart of Pula \" with free private parking",
+      "shortName": "Heart of Pula",
+      "propertyType": "Entire rental unit",
+      "location": "Pula",
+      "region": "Pula, Istarska županija, Croatia",
+      "lat": 44.8668,
+      "lng": 13.8519,
+      "url": "https://www.airbnb.com/rooms/646747185824667499?adults=2&check_in=2026-09-17&check_out=2026-09-24",
+      "image": "https://a0.muscache.com/im/pictures/hosting/Hosting-646747185824667499/original/8e9d1fad-ad9b-4dff-94a0-490dfd759c60.jpeg",
+      "images": [
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-646747185824667499/original/8e9d1fad-ad9b-4dff-94a0-490dfd759c60.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-646747185824667499/original/e794d984-bacd-4649-9701-388559756e4d.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-646747185824667499/original/4c9d50ab-327a-450c-a79e-f580676b6c25.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NjQ2NzQ3MTg1ODI0NjY3NDk5/original/1cfadda5-d4b9-45d5-ba17-501c026f6ed3.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-646747185824667499/original/1f291569-7e8b-47f0-9c24-272969d48260.jpeg"
+      ],
+      "guests": 4,
+      "rating": 4.97,
+      "reviewCount": 29,
+      "isGuestFavorite": true,
+      "categoryRatings": {
+        "cleanliness": 5.0,
+        "accuracy": 5.0,
+        "checkin": 5.0,
+        "communication": 5.0,
+        "location": 5.0,
+        "value": 4.9
+      },
+      "ac": true,
+      "wifi": true,
+      "kitchen": "Full kitchen",
+      "parking": "Free",
+      "kmToArena": 0.7,
+      "kmToBeach": 2.6,
+      "distances": [
+        {
+          "name": "Pula Arena",
+          "km": 0.7
+        },
+        {
+          "name": "Old Town / Forum",
+          "km": 0.7
+        },
+        {
+          "name": "Valkane beach",
+          "km": 2.6
+        },
+        {
+          "name": "Verudela / Ambrela beach",
+          "km": 4.0
+        },
+        {
+          "name": "Pula Airport",
+          "km": 6.3
+        },
+        {
+          "name": "Fažana (Brijuni ferry)",
+          "km": 7.7
+        }
+      ],
+      "sleeping": [
+        "Bedroom: 1 king bed, 1 sofa bed",
+        "Living room: 1 sofa bed"
+      ],
+      "amenities": [
+        "Air conditioning",
+        "Wifi",
+        "Dishwasher",
+        "TV",
+        "Workspace",
+        "Self check-in",
+        "City skyline view",
+        "Window guards",
+        "Laundromat nearby",
+        "Free driveway parking on premises – 1 space"
+      ],
+      "highlights": [
+        {
+          "title": "Top 10% of homes",
+          "subtitle": "This home is highly ranked based on ratings, reviews, and reliability."
+        },
+        {
+          "title": "Self check-in",
+          "subtitle": "Check yourself in with the lockbox."
+        },
+        {
+          "title": "City view",
+          "subtitle": "Soak up the view during your stay."
+        }
+      ],
+      "houseRules": [
+        "Check-in after 3:00 PM",
+        "Checkout before 10:00 AM",
+        "Self check-in with lockbox",
+        "4 guests maximum",
+        "No pets",
+        "No parties or events",
+        "No smoking",
+        "Return keys"
+      ],
+      "host": {
+        "name": "Margita",
+        "isSuperhost": true,
+        "reviews": "260",
+        "rating": "4.92",
+        "yearsHosting": "6"
+      },
+      "description": "Fully renovated and equipped apartment in an Austro-Hungarian building in the heart of Pula, near all important facilities, the main city market, the main street with many cafes and restaurants. A private parking space in the parking lot with a ramp is reserved for our guests. It is a few minutes away from the apartment. You can bring your suitcases in and out by standing for a few minutes in front of the building by going up to the pedestrian crossing. The space This apartment is spacious and equipped with comforts, finely refurbished, just in the center of Pula. The apartment is located on t",
+      "bedrooms": 1,
+      "beds": 3,
+      "bathrooms": 1,
+      "priceTotal": 596.0,
+      "priceOriginal": null,
+      "priceNote": "7 nights x €92.33",
+      "freeCancellationUntil": "2026-09-12",
+      "freeCancellationDaysBeforeCheckIn": 5,
+      "cancellationPolicy": "Moderate",
+      "cancellationText": "Free cancellation before September 12. Cancel before check-in on September 17 for a partial refund.",
+      "perNight": 85,
+      "warnings": [
+        "No smoke alarm listed",
+        "No carbon monoxide alarm listed"
+      ],
+      "id": 6
+    }
+  ],
+  "takeaways": [
+    {
+      "label": "Cheapest",
+      "text": "#1 Dora — €406 total (€58/night), rated 4.88 over 101 reviews"
+    },
+    {
+      "label": "Highest rated",
+      "text": "#6 Heart of Pula — 4.97/5 from 29 reviews, €596 total (#5 Roman Ascent 2 shows 5.0/5 but off only 1 review — too thin to rank)"
+    },
+    {
+      "label": "Most reviewed",
+      "text": "#2 Apollo I — 213 reviews at 4.92/5, the longest track record here"
+    },
+    {
+      "label": "Free cancellation",
+      "text": "All 6 are cancellable free of charge, but the deadlines differ: #1 Dora until 09-12, #2 Apollo I until 09-12, #4 Aura until 09-12, #6 Heart of Pula until 09-12, #3 Double room (I) until 09-16, #5 Roman Ascent 2 until 09-16 — #3 Double room (I), #5 Roman Ascent 2 leave it latest (1 day before check-in)"
+    },
+    {
+      "label": "Parking",
+      "text": "#6 Heart of Pula has free parking on site; #4 Aura has paid parking off premises; #1 Dora, #2 Apollo I, #3 Double room (I), #5 Roman Ascent 2 list none at all — worth checking if you are driving, since the search filter asked for free parking"
+    },
+    {
+      "label": "Closest to the Arena",
+      "text": "#3 Double room (I) — 0.2 km straight-line; all of them are within 0.7 km, so the old town is walkable from every one"
+    },
+    {
+      "label": "Closest to a beach",
+      "text": "#2 Apollo I — 2.4 km to Valkane/Verudela (straight-line; none are beachfront)"
+    },
+    {
+      "label": "Guest favourites",
+      "text": "#1 Dora, #2 Apollo I, #3 Double room (I), #6 Heart of Pula carry Airbnb's Guest Favourite badge"
+    },
+    {
+      "label": "Price spread",
+      "text": "€190 between cheapest and dearest for the same 7 nights — #1 Dora, #4 Aura, #5 Roman Ascent 2 are currently discounted off their original price"
+    },
+    {
+      "label": "Kitchen",
+      "text": "#1 Dora: cooking facilities, #2 Apollo I: full kitchen, #3 Double room (I): no kitchen, #4 Aura: full kitchen, #5 Roman Ascent 2: kitchenette, #6 Heart of Pula: full kitchen — matters over 7 nights if you plan to cook"
+    },
+    {
+      "label": "Bed layout",
+      "text": "#2 Apollo I, #5 Roman Ascent 2 sleep on twin/single beds only — fine for friends, awkward for a couple"
+    }
+  ],
+  "scrapedAt": "2026-08-09"
+}

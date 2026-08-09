@@ -1,0 +1,27 @@
+{
+  "trip": {
+    "title": "Pula 2026",
+    "checkIn": "2026-09-17",
+    "checkOut": "2026-09-24",
+    "adults": 2,
+    "lat": 44.8666,
+    "lng": 13.8496,
+    "searchFilters": ["Wifi", "Air conditioning", "Free parking"]
+  },
+  "rooms": [
+    { "roomId": "13746138", "shortName": "Dora" },
+    { "roomId": "38320279", "shortName": "Apollo I" },
+    { "roomId": "1166391694139482703", "shortName": "Double room (I)" },
+    { "roomId": "21783211", "shortName": "Aura" },
+    { "roomId": "1727058109239317084", "shortName": "Roman Ascent 2" },
+    { "roomId": "646747185824667499", "shortName": "Heart of Pula" }
+  ],
+  "landmarks": [
+    { "name": "Pula Arena", "lat": 44.87326, "lng": 13.85024, "icon": "🏛️" },
+    { "name": "Old Town / Forum", "lat": 44.86861, "lng": 13.84306, "icon": "⛲" },
+    { "name": "Valkane beach", "lat": 44.8563, "lng": 13.8226, "icon": "🏖️" },
+    { "name": "Verudela / Ambrela beach", "lat": 44.8352, "lng": 13.8267, "icon": "🏖️" },
+    { "name": "Pula Airport", "lat": 44.8935, "lng": 13.9222, "icon": "✈️" },
+    { "name": "Fažana (Brijuni ferry)", "lat": 44.9276, "lng": 13.8064, "icon": "⛴️" }
+  ]
+}

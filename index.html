@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pula 2026 — Apartment Comparison</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --accent: #0f5b78;
+    --accent-2: #1b8ba8;
+    --accent-light: #d9eef4;
+    --text: #16202a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --star: #f59e0b;
+    --good: #15803d;
+    --good-light: #dcfce7;
+    --warn: #b45309;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  .header {
+    background: linear-gradient(135deg, #0f5b78 0%, #1b8ba8 100%);
+    color: white; padding: 3rem 2rem; text-align: center;
+  }
+  .header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .header p { font-size: 1.1rem; opacity: 0.85; }
+  .header .filters { font-size: 0.82rem; opacity: 0.7; margin-top: 0.4rem; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+  h2.section-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--accent); }
+  .section-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+
+  /* ---- free cancellation strip (the headline fact) ---- */
+  .cancel-banner { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); color: white; padding: 1.5rem 2rem; }
+  .cancel-inner { max-width: 1200px; margin: 0 auto; }
+  .cancel-inner h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem; }
+  .cancel-inner > p { font-size: 0.88rem; opacity: 0.9; margin-bottom: 0.9rem; }
+  .cancel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.6rem; }
+  .cancel-chip {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px; padding: 0.6rem 0.75rem;
+  }
+  .cancel-chip .cc-name { font-size: 0.78rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cancel-chip .cc-date { font-size: 1.05rem; font-weight: 700; }
+  .cancel-chip .cc-sub { font-size: 0.7rem; opacity: 0.8; }
+  .cancel-chip.best { background: rgba(255,255,255,0.24); border-color: rgba(255,255,255,0.55); }
+
+  /* ---- weather ---- */
+  .weather-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 0.5rem; }
+  .weather-day { background: var(--card); border-radius: 12px; box-shadow: var(--shadow); padding: 0.75rem 0.5rem; text-align: center; }
+  .weather-day .w-date { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+  .weather-day .w-icon { font-size: 1.6rem; margin: 0.25rem 0; line-height: 1; }
+  .weather-day .w-temps { font-size: 0.85rem; font-weight: 600; }
+  .weather-day .w-hi { color: #dc2626; }
+  .weather-day .w-lo { color: #2563eb; }
+  .weather-day .w-rain { font-size: 0.68rem; color: #2563eb; margin-top: 0.2rem; }
+  .weather-loading { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; }
+  .weather-error { text-align: center; padding: 1.25rem; color: #b91c1c; font-size: 0.85rem; background: #fef2f2; border-radius: 12px; }
+
+  /* ---- map ---- */
+  #map { height: 420px; border-radius: 12px; box-shadow: var(--shadow); z-index: 0; }
+  .map-marker-label {
+    background: var(--accent); color: white; font-weight: 700; font-size: 13px;
+    width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .map-poi { font-size: 18px; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,0.45); }
+  .map-actions { margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  /* ---- table ---- */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; box-shadow: var(--shadow); }
+  .comparison-table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 0.78rem; min-width: 860px; }
+  .comparison-table th { background: var(--accent); color: white; padding: 0.5rem 0.4rem; text-align: left; font-weight: 500; white-space: nowrap; font-size: 0.72rem; cursor: pointer; user-select: none; }
+  .comparison-table th:hover { background: #0c4a62; }
+  .comparison-table th .sort-arrow { font-size: 0.6rem; margin-left: 2px; opacity: 0.5; }
+  .comparison-table th.sorted .sort-arrow { opacity: 1; }
+  .comparison-table td { padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--border); vertical-align: top; white-space: nowrap; }
+  .comparison-table .sticky-name { position: sticky; left: 0; z-index: 2; box-shadow: 2px 0 4px rgba(0,0,0,0.06); }
+  .comparison-table thead .sticky-name { z-index: 3; background: var(--accent); }
+  .comparison-table tbody .sticky-name { background: var(--card); }
+  .comparison-table tr:hover .sticky-name { background: #f9fafb; }
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table tr:hover { background: #f9fafb; }
+  .comparison-table .prop-name { font-weight: 600; color: var(--accent); }
+  .comparison-table .prop-name a { color: inherit; text-decoration: none; }
+  .comparison-table .prop-name a:hover { text-decoration: underline; }
+
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 99px; font-size: 0.68rem; font-weight: 500; }
+  .badge-green { background: var(--good-light); color: var(--good); }
+  .badge-blue { background: var(--accent-light); color: var(--accent); }
+  .badge-amber { background: #fef3c7; color: var(--warn); }
+  .badge-grey { background: #f3f4f6; color: var(--muted); }
+  .stars { color: var(--star); letter-spacing: -1px; }
+
+  /* ---- cards ---- */
+  .cards { display: grid; gap: 1.5rem; }
+  .card { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; page-break-inside: avoid; }
+  .card-hero { display: flex; align-items: stretch; }
+  .card-hero img { width: 290px; min-height: 200px; object-fit: cover; flex-shrink: 0; background: #e5e7eb; }
+  .card-hero-text { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .card-header { padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
+  .card-header h3 { font-size: 1.15rem; font-weight: 600; }
+  .card-header .location { color: var(--muted); font-size: 0.9rem; }
+  .card-header .price-tag { background: var(--accent); color: white; padding: 0.45rem 1rem; border-radius: 99px; font-weight: 600; font-size: 0.95rem; white-space: nowrap; text-align: right; }
+  .card-header .price-tag s { opacity: 0.65; font-weight: 400; margin-right: 0.35rem; }
+  .card-header .price-tag small { display: block; font-weight: 400; font-size: 0.72rem; opacity: 0.85; }
+
+  .cancel-bar {
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    background: var(--good-light); color: var(--good);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1.5rem; font-size: 0.88rem; font-weight: 600;
+  }
+  .cancel-bar .cb-sub { font-weight: 400; color: #3f6b4d; font-size: 0.8rem; }
+
+  .card-body { padding: 1.25rem 1.5rem; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+  .detail-group h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.4rem; }
+  .detail-group ul { list-style: none; }
+  .detail-group li { padding: 0.15rem 0; font-size: 0.88rem; }
+  .detail-group li::before { content: "\2022"; color: var(--accent-2); font-weight: bold; margin-right: 0.4rem; }
+  .detail-group.warn li::before { content: "\26A0"; color: var(--warn); }
+  .ratings-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .ratings-row span { font-size: 0.72rem; background: #f3f4f6; border-radius: 6px; padding: 0.1rem 0.4rem; }
+
+  .card-footer { padding: 0.8rem 1.5rem; background: #fafafa; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.85rem; }
+  .rating-box { display: flex; align-items: center; gap: 0.4rem; }
+  .host-note { color: var(--muted); font-size: 0.8rem; }
+
+  .link-btn { display: inline-block; padding: 0.4rem 1rem; background: var(--accent); color: white; text-decoration: none; border-radius: 8px; font-size: 0.85rem; font-weight: 500; transition: opacity 0.15s; }
+  .link-btn:hover { opacity: 0.85; }
+  .link-btn-outline { display: inline-block; padding: 0.4rem 1rem; background: white; color: var(--accent); text-decoration: none; border-radius: 8px; font-size: 0.85rem; font-weight: 500; border: 1.5px solid var(--accent); transition: all 0.15s; }
+  .link-btn-outline:hover { background: var(--accent); color: white; }
+
+  .notes { margin-top: 2rem; padding: 1.25rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; }
+  .notes h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .notes ul { margin-left: 1.2rem; }
+  .notes li { font-size: 0.9rem; margin-bottom: 0.3rem; }
+
+  .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 3rem; padding-bottom: 2rem; }
+  .load-error { max-width: 720px; margin: 3rem auto; padding: 1.25rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; font-size: 0.9rem; }
+  .load-error code { background: #fff; padding: 0.1rem 0.35rem; border-radius: 4px; }
+
+  section { margin-bottom: 2.5rem; }
+
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    body { background: white; font-size: 11px; }
+    .header { padding: 1rem; }
+    .header h1 { font-size: 1.5rem; }
+    .link-btn, .link-btn-outline, .map-actions { display: none; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+    .card-hero img { width: 200px; min-height: 140px; }
+    .comparison-table { font-size: 0.7rem; }
+    .comparison-table th, .comparison-table td { padding: 0.35rem 0.3rem; }
+  }
+  @media (max-width: 700px) {
+    .card-hero { flex-direction: column; }
+    .card-hero img { width: 100%; height: 200px; }
+    .comparison-table { font-size: 0.7rem; }
+    .comparison-table th, .comparison-table td { padding: 0.4rem 0.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1 id="title">Pula 2026</h1>
+  <p id="subtitle">Loading…</p>
+  <p class="filters" id="filters"></p>
+</div>
+
+<div class="cancel-banner" id="cancel-banner" style="display:none">
+  <div class="cancel-inner">
+    <h2>&#128197; Free cancellation — book now, decide later</h2>
+    <p id="cancel-intro"></p>
+    <div class="cancel-grid" id="cancel-grid"></div>
+  </div>
+</div>
+
+<div class="container" id="container">
+
+<section class="weather-section">
+  <h2 class="section-title">Weather in Pula, mid-September</h2>
+  <p class="section-sub" id="weather-sub">Typical conditions for your dates — loading…</p>
+  <div id="weather-widget"><div class="weather-loading">Loading weather data…</div></div>
+</section>
+
+<section class="map-section">
+  <h2 class="section-title">Where they are</h2>
+  <p class="section-sub">Numbered pins are the apartments (cheapest first); emoji pins are landmarks.</p>
+  <div id="map"></div>
+  <div class="map-actions" id="map-actions"></div>
+</section>
+
+<section class="comparison-section">
+  <h2 class="section-title">Quick comparison</h2>
+  <p class="section-sub">Click any column header to sort.</p>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead id="table-head"></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="cards" id="cards"></div>
+
+<div class="notes">
+  <h3>Key takeaways</h3>
+  <ul id="takeaways"></ul>
+</div>
+
+</div>
+
+<p class="footer-note" id="footer"></p>
+
+<script>
+var DATA = null;
+
+fetch('data.json')
+  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(render)
+  .catch(function (e) {
+    document.getElementById('container').innerHTML =
+      '<div class="load-error"><strong>Could not load data.json</strong> (' + esc(e.message) + ').<br><br>' +
+      'If you opened this file directly from disk, the browser blocks the fetch. Serve the folder instead:<br>' +
+      '<code>python3 -m http.server 8000</code> then open <code>http://localhost:8000</code>.</div>';
+  });
+
+function esc(s) {
+  var d = document.createElement('div');
+  d.textContent = s == null ? '' : s;
+  return d.innerHTML;
+}
+
+function fmtDate(iso, opts) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', opts || { month: 'short', day: 'numeric' });
+}
+
+function euro(n) { return '€' + Math.round(n); }
+
+/* ------------------------------------------------------------------ table */
+
+var columns = [
+  { key: 'id',         label: '#',          sort: 'num' },
+  { key: 'shortName',  label: 'Apartment',  sort: 'str' },
+  { key: 'propertyType', label: 'Type',     sort: 'str' },
+  { key: 'guests',     label: 'Pax',        sort: 'num' },
+  { key: 'beds',       label: 'Beds',       sort: 'num' },
+  { key: 'bathrooms',  label: 'Bath',       sort: 'num' },
+  { key: 'kitchen',    label: 'Kitchen',    sort: 'str' },
+  { key: 'ac',         label: 'A/C',        sort: 'num' },
+  { key: 'parking',    label: 'Parking',    sort: 'str' },
+  { key: 'kmToArena',  label: 'km to Arena',sort: 'num' },
+  { key: 'rating',     label: 'Rating',     sort: 'num' },
+  { key: 'reviewCount',label: 'Reviews',    sort: 'num' },
+  { key: 'freeCancellationUntil', label: 'Free cancel until', sort: 'str' },
+  { key: 'perNight',   label: '€/night', sort: 'num' },
+  { key: 'priceTotal', label: 'Total',      sort: 'num' }
+];
+
+var sortState = { key: null, asc: true };
+
+function buildTableHead() {
+  var tr = document.createElement('tr');
+  columns.forEach(function (col) {
+    var th = document.createElement('th');
+    var arrow = sortState.key === col.key ? (sortState.asc ? ' ▲' : ' ▼') : ' ▴';
+    th.innerHTML = esc(col.label) + '<span class="sort-arrow">' + arrow + '</span>';
+    if (sortState.key === col.key) th.classList.add('sorted');
+    if (col.key === 'shortName') th.classList.add('sticky-name');
+    th.addEventListener('click', function () {
+      if (sortState.key === col.key) sortState.asc = !sortState.asc;
+      else { sortState.key = col.key; sortState.asc = (col.key !== 'rating' && col.key !== 'reviewCount'); }
+      renderTable();
+    });
+    tr.appendChild(th);
+  });
+  var thead = document.getElementById('table-head');
+  thead.innerHTML = '';
+  thead.appendChild(tr);
+}
+
+function renderTable() {
+  buildTableHead();
+  var rows = DATA.properties.slice();
+  if (sortState.key) {
+    rows.sort(function (a, b) {
+      var ak = a[sortState.key], bk = b[sortState.key];
+      if (typeof ak === 'boolean') ak = ak ? 1 : 0;
+      if (typeof bk === 'boolean') bk = bk ? 1 : 0;
+      if (ak == null) ak = sortState.asc ? Infinity : -Infinity;
+      if (bk == null) bk = sortState.asc ? Infinity : -Infinity;
+      if (typeof ak === 'string') ak = ak.toLowerCase();
+      if (typeof bk === 'string') bk = bk.toLowerCase();
+      if (ak < bk) return sortState.asc ? -1 : 1;
+      if (ak > bk) return sortState.asc ? 1 : -1;
+      return 0;
+    });
+  }
+
+  var tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  rows.forEach(function (p) {
+    var kitchenBadge = p.kitchen === 'No kitchen'
+      ? '<span class="badge badge-amber">None</span>'
+      : '<span class="badge badge-' + (p.kitchen === 'Full kitchen' ? 'green' : 'grey') + '">' + esc(p.kitchen.replace(' kitchen', '')) + '</span>';
+    var parkBadge = p.parking === 'Free'
+      ? '<span class="badge badge-green">Free</span>'
+      : p.parking ? '<span class="badge badge-grey">Paid</span>'
+      : '<span class="badge badge-amber">None</span>';
+    var gf = p.isGuestFavorite ? ' <span class="badge badge-blue" title="Airbnb Guest Favourite">GF</span>' : '';
+
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>' + p.id + '</td>' +
+      '<td class="prop-name sticky-name"><a href="#p' + p.id + '">' + esc(p.shortName) + '</a>' + gf + '</td>' +
+      '<td>' + esc((p.propertyType || '').replace('Entire ', '')) + '</td>' +
+      '<td>' + (p.guests == null ? '—' : p.guests) + '</td>' +
+      '<td>' + (p.beds == null ? '—' : p.beds) + '</td>' +
+      '<td>' + (p.bathrooms == null ? '—' : p.bathrooms) + '</td>' +
+      '<td>' + kitchenBadge + '</td>' +
+      '<td>' + (p.ac ? '<span class="badge badge-green">Yes</span>' : '<span class="badge badge-amber">No</span>') + '</td>' +
+      '<td>' + parkBadge + '</td>' +
+      '<td>' + (p.kmToArena == null ? '—' : p.kmToArena) + '</td>' +
+      '<td>' + (p.rating ? '<span class="stars">★</span> ' + p.rating : '—') + '</td>' +
+      '<td>' + (p.reviewCount == null ? '—' : p.reviewCount) + '</td>' +
+      '<td><strong>' + (p.freeCancellationUntil ? fmtDate(p.freeCancellationUntil) : '—') + '</strong></td>' +
+      '<td>' + (p.perNight ? euro(p.perNight) : '—') + '</td>' +
+      '<td><strong>' + (p.priceTotal ? euro(p.priceTotal) : '—') + '</strong></td>';
+    tbody.appendChild(tr);
+  });
+}
+
+/* ------------------------------------------------------------------ cards */
+
+function makeSection(title, items, cls) {
+  if (!items || !items.length) return '';
+  var lis = items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
+  return '<div class="detail-group ' + (cls || '') + '"><h4>' + esc(title) + '</h4><ul>' + lis + '</ul></div>';
+}
+
+var CAT_LABELS = {
+  cleanliness: 'Clean', accuracy: 'Accurate', checkin: 'Check-in',
+  communication: 'Comms', location: 'Location', value: 'Value'
+};
+
+function renderCards() {
+  var el = document.getElementById('cards');
+  el.innerHTML = '';
+  DATA.properties.forEach(function (p) {
+    var priceInner = (p.priceOriginal ? '<s>' + euro(p.priceOriginal) + '</s>' : '') + euro(p.priceTotal) +
+      '<small>' + euro(p.perNight) + '/night · ' + DATA.trip.nights + ' nights</small>';
+
+    var cats = Object.keys(p.categoryRatings || {})
+      .filter(function (k) { return p.categoryRatings[k] != null; })
+      .map(function (k) { return '<span>' + esc(CAT_LABELS[k] || k) + ' ' + p.categoryRatings[k] + '</span>'; })
+      .join('');
+
+    var distances = (p.distances || []).map(function (d) { return d.km + ' km — ' + d.name; });
+    var highlights = (p.highlights || []).map(function (h) { return h.title + (h.subtitle ? ' — ' + h.subtitle : ''); });
+
+    var basics = [];
+    basics.push(p.guests + ' guests · ' + (p.bedrooms || 0) + ' bedroom' + (p.bedrooms === 1 ? '' : 's') +
+      ' · ' + p.beds + ' beds · ' + p.bathrooms + ' bath');
+    basics.push(p.kitchen);
+    if (p.parking) basics.push(p.parking + ' parking');
+    (p.sleeping || []).forEach(function (s) { basics.push(s); });
+
+    var sections = '';
+    sections += makeSection('The place', basics);
+    sections += makeSection('Amenities', p.amenities);
+    sections += makeSection('Distances (straight-line)', distances);
+    sections += makeSection('Airbnb highlights', highlights);
+    sections += makeSection('House rules', p.houseRules);
+    sections += makeSection('Watch out for', p.warnings, 'warn');
+
+    var gf = p.isGuestFavorite ? ' <span class="badge badge-blue">Guest Favourite</span>' : '';
+    var hostBits = [];
+    if (p.host && p.host.name) hostBits.push('Host: ' + p.host.name);
+    if (p.host && p.host.isSuperhost) hostBits.push('Superhost');
+    if (p.host && p.host.yearsHosting) hostBits.push(p.host.yearsHosting + ' yrs hosting');
+    if (p.host && p.host.rating) hostBits.push(p.host.rating + '★ across ' + p.host.reviews + ' reviews');
+
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'p' + p.id;
+    card.innerHTML =
+      '<div class="card-hero">' +
+        '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' +
+        '<div class="card-hero-text"><div class="card-header">' +
+          '<div>' +
+            '<h3>' + p.id + '. ' + esc(p.name) + gf + '</h3>' +
+            '<div class="location">' + esc(p.propertyType) + ' · ' + esc(p.region) + '</div>' +
+          '</div>' +
+          '<div class="price-tag">' + priceInner + '</div>' +
+        '</div></div>' +
+      '</div>' +
+      (p.freeCancellationUntil
+        ? '<div class="cancel-bar">✓ Free cancellation until ' +
+            fmtDate(p.freeCancellationUntil, { weekday: 'short', day: 'numeric', month: 'long' }) +
+            '<span class="cb-sub">' + p.freeCancellationDaysBeforeCheckIn + ' day' +
+            (p.freeCancellationDaysBeforeCheckIn === 1 ? '' : 's') + ' before check-in · ' +
+            esc(p.cancellationPolicy || '') + ' policy</span></div>'
+        : '') +
+      '<div class="card-body"><div class="card-grid">' + sections + '</div>' +
+        (cats ? '<div class="ratings-row" style="margin-top:1rem">' + cats + '</div>' : '') +
+      '</div>' +
+      '<div class="card-footer">' +
+        '<div class="rating-box">' +
+          (p.rating ? '<span class="stars">★</span> ' + p.rating + '/5 (' + p.reviewCount + ' reviews)' : 'No rating yet') +
+        '</div>' +
+        '<div class="host-note">' + esc(hostBits.join(' · ')) + '</div>' +
+        '<div>' +
+          (p.lat && p.lng ? '<a class="link-btn-outline" href="https://www.google.com/maps?q=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">🗺️ Maps</a> ' : '') +
+          '<a class="link-btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">View listing →</a>' +
+        '</div>' +
+      '</div>';
+    el.appendChild(card);
+  });
+}
+
+/* ------------------------------------------------------------------ cancel */
+
+function renderCancellation() {
+  var withDate = DATA.properties.filter(function (p) { return p.freeCancellationUntil; });
+  if (!withDate.length) return;
+  document.getElementById('cancel-banner').style.display = '';
+
+  var latest = withDate.reduce(function (a, b) { return a.freeCancellationUntil >= b.freeCancellationUntil ? a : b; });
+  var allFree = withDate.length === DATA.properties.length;
+
+  document.getElementById('cancel-intro').textContent =
+    (allFree ? 'All ' + DATA.properties.length + ' apartments' : withDate.length + ' of ' + DATA.properties.length + ' apartments') +
+    ' can be cancelled free of charge — but the deadlines differ. Book the one you want now and you keep the option to change your mind until the date below.';
+
+  var grid = document.getElementById('cancel-grid');
+  grid.innerHTML = '';
+  withDate.slice().sort(function (a, b) {
+    return b.freeCancellationUntil.localeCompare(a.freeCancellationUntil) || a.priceTotal - b.priceTotal;
+  }).forEach(function (p) {
+    var d = document.createElement('div');
+    d.className = 'cancel-chip' + (p.freeCancellationUntil === latest.freeCancellationUntil ? ' best' : '');
+    d.innerHTML =
+      '<div class="cc-name">' + p.id + '. ' + esc(p.shortName) + '</div>' +
+      '<div class="cc-date">' + fmtDate(p.freeCancellationUntil, { day: 'numeric', month: 'short' }) + '</div>' +
+      '<div class="cc-sub">' + p.freeCancellationDaysBeforeCheckIn + ' day' +
+        (p.freeCancellationDaysBeforeCheckIn === 1 ? '' : 's') + ' before check-in</div>';
+    grid.appendChild(d);
+  });
+}
+
+/* ------------------------------------------------------------------ map */
+
+function renderMap() {
+  var map = L.map('map', { scrollWheelZoom: false });
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
+  }).addTo(map);
+
+  // Only the apartments set the bounds — they sit within a few hundred metres of each other,
+  // and letting the airport or the Brijuni ferry stretch the view collapses them into one pin.
+  var bounds = [];
+
+  (DATA.landmarks || []).forEach(function (l) {
+    L.marker([l.lat, l.lng], {
+      icon: L.divIcon({ className: '', html: '<div class="map-poi">' + l.icon + '</div>', iconSize: [22, 22], iconAnchor: [11, 11] })
+    }).addTo(map).bindPopup('<strong>' + esc(l.name) + '</strong>');
+  });
+
+  DATA.properties.forEach(function (p) {
+    if (!p.lat || !p.lng) return;
+    L.marker([p.lat, p.lng], {
+      icon: L.divIcon({ className: '', html: '<div class="map-marker-label">' + p.id + '</div>', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -16] })
+    }).addTo(map).bindPopup(
+      '<strong>' + p.id + '. ' + esc(p.name) + '</strong><br>' +
+      esc(p.propertyType) + '<br>' +
+      '<b>' + euro(p.priceTotal) + '</b> (' + euro(p.perNight) + '/night) · ' +
+      (p.rating ? '★ ' + p.rating + ' (' + p.reviewCount + ')' : 'No rating') + '<br>' +
+      'Free cancellation until ' + fmtDate(p.freeCancellationUntil) + '<br>' +
+      '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">View listing →</a>'
+    );
+    bounds.push([p.lat, p.lng]);
+  });
+
+  if (bounds.length) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 16 });
+  else map.setView([DATA.trip.lat, DATA.trip.lng], 14);
+
+  var gmaps = 'https://www.google.com/maps/dir/' + DATA.properties
+    .filter(function (p) { return p.lat && p.lng; })
+    .map(function (p) { return p.lat + ',' + p.lng; }).join('/');
+  document.getElementById('map-actions').innerHTML =
+    '<a class="link-btn-outline" href="' + gmaps + '" target="_blank" rel="noopener">🗺️ Open all apartments in Google Maps</a>';
+}
+
+/* ------------------------------------------------------------------ weather */
+
+var WMO_ICON = function (rainMm) {
+  if (rainMm >= 5) return '🌧️';
+  if (rainMm >= 1) return '🌦️';
+  if (rainMm >= 0.2) return '⛅';
+  return '☀️';
+};
+
+function renderWeather() {
+  var trip = DATA.trip;
+  var CACHE_KEY = 'pula_weather_climate_v1';
+  var YEARS = 10;
+  var endYear = new Date().getFullYear() - 1;
+  var years = [];
+  for (var y = endYear - YEARS + 1; y <= endYear; y++) years.push(y);
+
+  var sub = document.getElementById('weather-sub');
+  var widget = document.getElementById('weather-widget');
+
+  function draw(days, label) {
+    var html = '<div class="weather-grid">';
+    days.forEach(function (d) {
+      html += '<div class="weather-day">' +
+        '<div class="w-date">' + d.label + '</div>' +
+        '<div class="w-icon">' + WMO_ICON(d.rain) + '</div>' +
+        '<div class="w-temps"><span class="w-hi">' + Math.round(d.hi) + '°</span> / <span class="w-lo">' + Math.round(d.lo) + '°</span></div>' +
+        '<div class="w-rain">💧 ' + d.rain.toFixed(1) + ' mm · ' + Math.round(d.wetShare * 100) + '% wet</div>' +
+        '</div>';
+    });
+    html += '</div>';
+    widget.innerHTML = html;
+    sub.textContent = label;
+  }
+
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) {}
+  if (cached && cached.days) draw(cached.days, cached.label + ' (cached — refreshing…)');
+
+  // One request for the whole span, filtered client-side: firing one per year gets rate-limited.
+  var mmddIn = trip.checkIn.slice(5), mmddOut = trip.checkOut.slice(5);
+  var url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + trip.lat + '&longitude=' + trip.lng +
+    '&start_date=' + years[0] + '-' + mmddIn + '&end_date=' + years[years.length - 1] + '-' + mmddOut +
+    '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FZagreb';
+
+  fetch(url).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (res) {
+    if (!res || !res.daily || !res.daily.time) throw new Error('no data');
+
+    var acc = {}, seenYears = {};
+    res.daily.time.forEach(function (t, i) {
+      var md = t.slice(5);
+      if (md < mmddIn || md > mmddOut) return;          // keep only the trip's calendar days
+      seenYears[t.slice(0, 4)] = true;
+      acc[md] = acc[md] || { hi: [], lo: [], rain: [] };
+      if (res.daily.temperature_2m_max[i] != null) acc[md].hi.push(res.daily.temperature_2m_max[i]);
+      if (res.daily.temperature_2m_min[i] != null) acc[md].lo.push(res.daily.temperature_2m_min[i]);
+      if (res.daily.precipitation_sum[i] != null) acc[md].rain.push(res.daily.precipitation_sum[i]);
+    });
+
+    var mean = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; };
+    var days = Object.keys(acc).sort().filter(function (md) { return acc[md].hi.length; }).map(function (md) {
+      var v = acc[md];
+      return {
+        label: fmtDate(trip.checkIn.slice(0, 4) + '-' + md, { weekday: 'short', day: 'numeric' }),
+        hi: mean(v.hi), lo: mean(v.lo), rain: mean(v.rain),
+        wetShare: v.rain.filter(function (x) { return x >= 1; }).length / v.rain.length
+      };
+    });
+    if (!days.length) throw new Error('no data');
+
+    var ys = Object.keys(seenYears).sort();
+    var label = 'Average of ' + ys.length + ' years (' + ys[0] + '–' + ys[ys.length - 1] +
+      ') for the same calendar days, from the Open-Meteo archive — your trip is too far out for a real forecast.';
+    draw(days, label);
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ days: days, label: label })); } catch (e) {}
+  }).catch(function () {
+    if (!cached) {
+      widget.innerHTML = '<div class="weather-error">Could not load the weather archive. Try refreshing.</div>';
+      sub.textContent = '';
+    }
+  });
+}
+
+/* ------------------------------------------------------------------ main */
+
+function render(data) {
+  DATA = data;
+  var trip = data.trip;
+
+  document.title = trip.title + ' — Apartment Comparison';
+  document.getElementById('title').textContent = trip.title;
+  document.getElementById('subtitle').textContent =
+    data.properties.length + ' apartments compared · ' +
+    fmtDate(trip.checkIn) + ' – ' + fmtDate(trip.checkOut, { day: 'numeric', month: 'short', year: 'numeric' }) +
+    ' · ' + trip.nights + ' nights · ' + trip.adults + ' adults';
+  if (trip.searchFilters && trip.searchFilters.length) {
+    document.getElementById('filters').textContent = 'Search filters: ' + trip.searchFilters.join(' · ');
+  }
+
+  renderCancellation();
+  renderWeather();
+  renderMap();
+  renderTable();
+  renderCards();
+
+  var ul = document.getElementById('takeaways');
+  ul.innerHTML = '';
+  (data.takeaways || []).forEach(function (t) {
+    var li = document.createElement('li');
+    li.innerHTML = '<strong>' + esc(t.label) + ':</strong> ' + esc(t.text);
+    ul.appendChild(li);
+  });
+
+  document.getElementById('footer').textContent =
+    'Prices and details scraped from Airbnb on ' +
+    (data.scrapedAt ? fmtDate(data.scrapedAt, { year: 'numeric', month: 'long', day: 'numeric' }) : 'an earlier date') +
+    ' for ' + fmtDate(trip.checkIn) + '–' + fmtDate(trip.checkOut) + ', ' + trip.adults + ' adults. ' +
+    'Airbnb prices move — re-check before booking.';
+}
+</script>
+
+</body>
+</html>
